@@ -1,0 +1,60 @@
+{
+  "seed": 42,
+  "source_pages": 800,
+  "splits": {
+    "train": {
+      "pages": 599,
+      "issues": 84,
+      "classes": {
+        "BodyText": 23073,
+        "Image": 672,
+        "Headline": 6513,
+        "Subtitle": 7118,
+        "Caption": 397
+      }
+    },
+    "test": {
+      "pages": 108,
+      "issues": 14,
+      "classes": {
+        "Image": 110,
+        "BodyText": 4453,
+        "Headline": 1348,
+        "Subtitle": 1353,
+        "Caption": 63
+      }
+    },
+    "val": {
+      "pages": 92,
+      "issues": 14,
+      "classes": {
+        "BodyText": 3434,
+        "Headline": 1159,
+        "Subtitle": 1161,
+        "Image": 126,
+        "Caption": 62
+      }
+    },
+    "train-screened": {
+      "pages": 383,
+      "issues": 74,
+      "classes": {
+        "Image": 523,
+        "BodyText": 12877,
+        "Headline": 4000,
+        "Subtitle": 4636,
+        "Caption": 268
+      }
+    }
+  },
+  "structural_exclusions": [
+    {
+      "scan": "1946-01-12_page_005.jpg",
+      "reason": "No verified annotation; deliberately excluded as a negative training image"
+    }
+  ],
+  "deduplication": {
+    "invalid_boxes": 0,
+    "exact_duplicate_boxes": 14
+  }
+}

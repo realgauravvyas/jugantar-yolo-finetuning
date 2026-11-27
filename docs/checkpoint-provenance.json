@@ -1,0 +1,12 @@
+{
+  "indicdlp": {
+    "file": "md2_PT_indicdlp_FT.pt",
+    "source": "https://zenodo.org/records/15881917",
+    "md5": "ce0977a5d3538cafeece5f80b489c686"
+  },
+  "yolo26m": {
+    "file": "yolo26m.pt",
+    "sha256": "401cea9ab23ad19246ff7744859816bc599f350e93c9dd30367b6f0a0745d0b7",
+    "source": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26m.pt"
+  }
+}

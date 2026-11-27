@@ -1,0 +1,22 @@
+# Original internship assets and outputs stay local.
+/source-exports/
+/data/
+/weights/
+/audit/
+/runs/
+/logs/
+/reports/
+/ultralytics-config/
+
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.npz
+*.zip
+*.download
+*.log
+.env
+.env.*
+.venv/
+__pycache__/

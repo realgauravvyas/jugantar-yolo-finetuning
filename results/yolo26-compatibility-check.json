@@ -1,0 +1,19 @@
+{
+  "inference_device": "CPU",
+  "input_size": 640,
+  "scan": "1946-01-01_page_001.jpg",
+  "variant": {
+    "yolo26m": {
+      "official_checkpoint_classes": 80,
+      "five_class_training_head_built": true,
+      "real_document_forward_pass": true,
+      "trainable_parameters_in_loaded_head_model": 21896248
+    },
+    "yolo26x": {
+      "official_checkpoint_classes": 80,
+      "five_class_training_head_built": true,
+      "real_document_forward_pass": true,
+      "trainable_parameters_in_loaded_head_model": 58993368
+    }
+  }
+}
