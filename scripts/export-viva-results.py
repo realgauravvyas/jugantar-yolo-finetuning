@@ -13,16 +13,17 @@ import matplotlib.pyplot as plt
 
 
 ROOT = Path(__file__).resolve().parents[1]
-FIELDS = ('epoch', 'time', 'train/box_loss', 'train/cls_loss', 'train/dfl_loss',
+FIELDS = ('epoch', 'time', 'train/box_loss', 'train/cls_loss', 'train/dfl_loss', 'train/l1_loss',
           'metrics/precision(B)', 'metrics/recall(B)', 'metrics/mAP50(B)',
-          'metrics/mAP50-95(B)', 'val/box_loss', 'val/cls_loss', 'val/dfl_loss')
+          'metrics/mAP50-95(B)', 'val/box_loss', 'val/cls_loss', 'val/dfl_loss', 'val/l1_loss')
+REQUIRED = ('epoch', 'time', 'metrics/mAP50(B)', 'metrics/mAP50-95(B)')
 
 
 def read_epochs(path):
     with path.open(newline='', encoding='utf-8-sig') as f:
         rows = [dict((k.strip(), v) for k, v in row.items() if k is not None) for row in csv.DictReader(f)]
     # A live run can leave the last CSV row incomplete while it is writing it.
-    return [{key: row[key] for key in FIELDS} for row in rows if all(row.get(key) for key in FIELDS)]
+    return [{key: row.get(key, '') for key in FIELDS} for row in rows if all(row.get(key) for key in REQUIRED)]
 
 
 def draw_curve(run_name, epochs, destination):
@@ -88,6 +89,14 @@ def main():
         if summary.is_file():
             (out / 'experiment-comparison.csv').write_bytes(summary.read_bytes())
             lines.extend(['', '[Paired comparison and intervals by issue](experiment-comparison.csv).'])
+        pair_file = args.source / 'reports' / 'yolo26x-versus-yolo26m.json'
+        if pair_file.is_file():
+            pair = json.loads(pair_file.read_text(encoding='utf-8'))
+            (out / 'yolo26x-versus-yolo26m.json').write_text(json.dumps(pair, indent=2), encoding='utf-8')
+            low, high = pair['interval']
+            lines.extend(['', f"YOLO26x scored {pair['change_map_points']:.2f} points above YOLO26m on the same test issues. "
+                              f"The paired 95% interval was {low:.2f} to {high:.2f} points. "
+                              '[Direct comparison](yolo26x-versus-yolo26m.json)'])
     lines.extend(['', 'The separate [YOLO26 compatibility check](yolo26-compatibility-check.json) confirms that both released checkpoints ran locally and could be configured with five output classes.', ''])
     (out / 'README.md').write_text('\n'.join(lines), encoding='utf-8')
     print(f'Exported aggregate metrics for {len(seen)} training runs and {len(tests)} held-out evaluations to {out}')
