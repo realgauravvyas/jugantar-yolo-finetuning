@@ -33,9 +33,9 @@ The results include all five training runs and the released baseline. The test e
 
 The [viva notes](docs/viva-notes.md) explain the choices behind the split, model comparison and reported metrics.
 
-## Bengali OCR next step
+## Bengali OCR pilot
 
-The [OCR field profile](results/ocr-field-profile.json) measures linked transcription coverage in the group exports. The [OCR pilot plan](docs/bengali-ocr-pilot.md) describes the checked line pairs and fixed test set needed to evaluate an offline Bengali recognizer.
+I compared released and adapted versions of GLM-OCR and PaddleOCR-VL 1.6 on the same 48 Jugantar crops from separate validation issues. PaddleOCR-VL 1.6 had the lowest error against the saved transcriptions. The next measurement uses independently transcribed Bengali references. [Design and results](docs/bengali-ocr-pilot.md) · [Aggregate metrics](results/bengali-ocr-pilot-metrics.json) · [OCR field profile](results/ocr-field-profile.json)
 
 ## Reproduce a run
 
@@ -57,3 +57,9 @@ python scripts/summarize-jugantar.py
 ```
 
 The prepared split is in `data/split-manifest.csv`. The training log and checkpoint are saved under `runs/`. The final comparison table is generated under `reports/`. The two queue scripts support sequential overnight experiments on Windows. To refresh the small results snapshot from an existing run folder, use `python scripts/export-viva-results.py --source "C:\path\to\training-folder"`.
+
+## Data sources and terms
+
+The newspaper scans come from the [CSSSC Jugantar collection at NDLI](https://www.ndl.iitkgp.ac.in/nw_document/csssc_jugantar/jugantar/1946). The public repository contains the training and evaluation scripts, aggregate results and a viva deck with schematic examples. The raw scans, Label Studio exports, OCR transcripts and training checkpoints stay outside Git. For scan use and reproduction, see the [NDLI terms](https://www.ndl.iitkgp.ac.in/terms) and the source organisation's conditions.
+
+The released YOLOv10x baseline is credited to Nath, Kukkala, Khapra and Sarvadevabhatla. The [IndicDLP checkpoint record](https://doi.org/10.5281/zenodo.15881917) lists CC BY 4.0. Consult the [Ultralytics terms](https://www.ultralytics.com/license) for YOLO26, the Ultralytics training stack and any deployment or redistribution. The OCR pilots refer to the [GLM-OCR](https://huggingface.co/zai-org/GLM-OCR) and [PaddleOCR-VL 1.6](https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6) model cards for model-specific terms.
