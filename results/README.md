@@ -2,7 +2,7 @@
 
 Saved on 28 November 2026, 09:44 India Standard Time.
 
-Training scores below use the 92 validation pages. The best epoch in this table is the one with the highest validation mAP50–95 recorded so far.
+Training scores below use the 92 validation pages. The best epoch in this table is the one with the highest validation mAP50–95 recorded in that completed run.
 
 | Run | Completed epochs | Best observed epoch | Best validation mAP50–95 | Log |
 |---|---:|---:|---:|---|
@@ -23,3 +23,7 @@ The [held-out metrics](held-out-metrics.json) measure agreement with the existin
 YOLO26x scored 3.04 points above YOLO26m on the same test issues. The paired 95% interval was 0.85 to 4.71 points. [Direct comparison](yolo26x-versus-yolo26m.json)
 
 The separate [YOLO26 compatibility check](yolo26-compatibility-check.json) confirms that both released checkpoints ran locally and could be configured with five output classes.
+
+## Wall time
+
+[Recorded queue timings](overnight-timings.csv) include 3 h 50 m 29 s of training across five runs and 3 h 53 m 50 s from queue launch to the final summary. Training times include per-epoch validation and checkpoint writes. Each separate held-out evaluation ran after training. The original checkpoint had an evaluation only.

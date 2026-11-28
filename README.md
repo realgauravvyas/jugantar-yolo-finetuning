@@ -27,9 +27,15 @@ The reference is the released IndicDLP YOLOv10x checkpoint. The runs compare fin
 
 ## Results for the viva
 
-[Results snapshot](results/README.md) shows the epochs and tests available when the repository was prepared. The test exports include model-assisted boxes. A score on them measures how well the model agrees with those boxes. An independent accuracy check needs boxes drawn from the original scans without showing the annotator the model predictions.
+[Viva slides (PowerPoint)](presentations/Jugantar-YOLO-Viva.pptx) · [Completed results](results/README.md) · [Run times](results/overnight-timings.csv)
+
+The results include all five training runs and the released baseline. The test exports include model-assisted boxes. A score on them measures how well the model agrees with those boxes. An independent accuracy check needs boxes drawn from the original scans without showing the annotator the model predictions.
 
 The [viva notes](docs/viva-notes.md) explain the choices behind the split, model comparison and reported metrics.
+
+## Bengali OCR next step
+
+The [OCR field profile](results/ocr-field-profile.json) measures linked transcription coverage in the group exports. The [OCR pilot plan](docs/bengali-ocr-pilot.md) describes the checked line pairs and fixed test set needed to evaluate an offline Bengali recognizer.
 
 ## Reproduce a run
 

@@ -1,0 +1,78 @@
+{
+  "by_label": {
+    "BodyText": {
+      "contains_bengali_letter": 24499,
+      "explicit_multiline_field": 18985,
+      "known_placeholder": 3,
+      "nfc_changes": 15036,
+      "nonempty_linked": 24998,
+      "text_regions": 30960
+    },
+    "Caption": {
+      "contains_bengali_letter": 421,
+      "explicit_multiline_field": 202,
+      "known_placeholder": 0,
+      "nfc_changes": 177,
+      "nonempty_linked": 430,
+      "text_regions": 522
+    },
+    "Headline": {
+      "contains_bengali_letter": 7791,
+      "explicit_multiline_field": 3603,
+      "known_placeholder": 0,
+      "nfc_changes": 2228,
+      "nonempty_linked": 7868,
+      "text_regions": 9020
+    },
+    "Subtitle": {
+      "contains_bengali_letter": 8403,
+      "explicit_multiline_field": 2165,
+      "known_placeholder": 0,
+      "nfc_changes": 2404,
+      "nonempty_linked": 8435,
+      "text_regions": 9646
+    }
+  },
+  "by_split": {
+    "test": {
+      "contains_bengali_letter": 6273,
+      "explicit_multiline_field": 3430,
+      "known_placeholder": 0,
+      "nfc_changes": 2910,
+      "nonempty_linked": 6328,
+      "text_regions": 7219
+    },
+    "train": {
+      "contains_bengali_letter": 29669,
+      "explicit_multiline_field": 18476,
+      "known_placeholder": 3,
+      "nfc_changes": 14453,
+      "nonempty_linked": 30152,
+      "text_regions": 37110
+    },
+    "val": {
+      "contains_bengali_letter": 5172,
+      "explicit_multiline_field": 3049,
+      "known_placeholder": 0,
+      "nfc_changes": 2482,
+      "nonempty_linked": 5251,
+      "text_regions": 5819
+    }
+  },
+  "interpretation": "Presence, Bengali characters, Unicode and line breaks are structural indicators. Origin tags do not certify human review. A field with no line break may still describe a multi-line crop.",
+  "scope": "Selected Label Studio annotations on the eight checked exports, joined by task and region ID",
+  "textarea_origin": {
+    "manual": 12415,
+    "prediction": 6317,
+    "prediction-changed": 173,
+    "unspecified": 22826
+  },
+  "total": {
+    "contains_bengali_letter": 41114,
+    "explicit_multiline_field": 24955,
+    "known_placeholder": 3,
+    "nfc_changes": 19845,
+    "nonempty_linked": 41731,
+    "text_regions": 50148
+  }
+}

@@ -1,0 +1,8 @@
+"experiment","stage","elapsed_seconds"
+"01-yolov10x-full-1024","training","3103.131937"
+"02-yolov10x-screened-1024","training","1595.052934"
+"03-yolo26m-full-1024","training","1726.980988"
+"04-yolov10x-full-1280","training","3980.697601"
+"05-yolo26x-full-1024","training","3422.664275"
+"00-indicdlp-original-1024","evaluation","17.831349"
+"overnight-queue","end_to_end","14030.421138"
